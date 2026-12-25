@@ -107,7 +107,7 @@ def what_to_do(headers):
     return "allow"
 ```
 
-For PHP and anything else behind `fastcgi_pass`, include `fastcgi.conf` where the examples have `proxy.conf`. The first header is then `$_SERVER['HTTP_X_VPNDETECTION_ERROR']`, and the others follow it.
+For PHP and anything else behind `fastcgi_pass`, put `include /etc/nginx/vpndetection/fastcgi.conf;` beside your `include fastcgi_params;` instead of the `proxy.conf` line. Write the whole path, since nginx has a `fastcgi.conf` of its own that knows nothing of these. The first header is then `$_SERVER['HTTP_X_VPNDETECTION_ERROR']`, and the others follow it.
 
 ## Stricter at the login page
 
@@ -194,7 +194,7 @@ A country rule needs `vpn` next to it, or a VPN gets people round it. If a setti
 
 People get in unchecked, with the reason in `X-VPNDetection-Error`: the API was slow, your key was refused, or your [quota](https://docs.vpndetection.io/api/rate-limits?utm_source=readme&utm_medium=referral&utm_campaign=nginx-plugin#past-your-quota) is used up. Connecting may take 2.5 seconds and so may the answer, which is `js_fetch_timeout` in `vpndetection.conf`. After three failures in a row nginx stops asking for half a minute, so an outage slows a few visitors down and not everyone.
 
-An address is looked up once an hour, however many of nginx's workers it reaches and however many requests arrive at once. With nginx's own packages, `js_fetch_keepalive 8;` in the `http` block saves each lookup a new connection.
+An address is looked up once an hour, however many of nginx's workers it reaches and however many requests arrive at once. Only while the API takes more than a second does the next request in line ask again. With nginx's own packages, `js_fetch_keepalive 8;` in the `http` block saves each lookup a new connection.
 
 ## What leaves your server
 

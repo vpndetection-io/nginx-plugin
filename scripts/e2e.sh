@@ -93,6 +93,12 @@ http {
         location / { $5 include /etc/nginx/vpndetection/proxy.conf; proxy_pass http://stand-in:9002; }
     }
     server {
+        listen 80; server_name trial.test; $4
+        set \$vpndetection_fail_closed on;
+        set \$vpndetection_action log;
+        location / { $5 include /etc/nginx/vpndetection/proxy.conf; proxy_pass http://stand-in:9002; }
+    }
+    server {
         listen 80; server_name broken.test; $4
         set \$vpndetection_block proxies;
         location / { $5 include /etc/nginx/vpndetection/proxy.conf; proxy_pass http://stand-in:9002; }
