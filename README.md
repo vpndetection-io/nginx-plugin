@@ -183,7 +183,7 @@ Each goes in the `http` block once, as a `js_var`:
 | `$vpndetection_allow_countries` | | the only countries to let in; use this one or the one above |
 | `$vpndetection_block_asns` | | networks to refuse, as `AS64500` |
 | `$vpndetection_block_companies` | | companies to refuse by domain or full name, with semicolons between |
-| `$vpndetection_block_message` | | your own sentence for the page a refused visitor reads |
+| `$vpndetection_block_message` | | your own sentence for the page a visitor your rules refuse reads |
 | `$vpndetection_fail_closed` | `off` | `on` refuses everybody while no answer comes |
 | `$vpndetection_forward` | `on` | `off` sends the app only `Matched` and `Error` |
 | `$vpndetection_cache_ttl` | `3600` | how many seconds an answer is kept, a day at most |
