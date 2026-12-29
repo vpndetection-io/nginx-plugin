@@ -167,7 +167,7 @@ What `$vpndetection_block` can name, with commas or spaces between:
 
 Name one that your key doesn't answer and it never matches, which nginx's error log tells you once an hour. The [pricing page](https://vpndetection.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=nginx-plugin) lists what each plan answers.
 
-Two kinds of visitor are spared. **Someone on a privacy relay is judged by `relay` alone**: many of its addresses are also on hosting networks or in proxy pools, and those rules would refuse iPhone users by the thousand. **A crawler whose operator vouches for its address is never refused**, if your plan answers that. If it doesn't, put the ranges that Google and Bing publish in `$vpndetection_allow_ips` before you name `hosting`, or your pages drop out of search.
+Two kinds of visitor are spared. **Someone on a privacy relay is never refused for `hosting` or a proxy signal**: many of its addresses are also on hosting networks or in proxy pools, and those rules would refuse iPhone users by the thousand. `vpn` still counts, for the few company gateways that share an address with a VPN service. **A crawler whose operator vouches for its address is never refused**, if your plan answers that. If it doesn't, put the ranges that Google and Bing publish in `$vpndetection_allow_ips` before you name `hosting`, or your pages drop out of search.
 
 ## Settings
 
